@@ -1,17 +1,14 @@
 #include "../include/Trie.h"
+#include "../include/CsvLoader.h"
 #include <iostream>
 
 int main() {
 
     Trie trie;
 
-    trie.insert("apple", 10);
-    trie.insert("app", 5);
-    trie.insert("application", 3);
-    trie.insert("apply", 7);
-    trie.insert("banana", 8);
+    loadCompaniesIntoTrie(trie, "data/companies.csv");
 
-    std::string prefix = "app";
+    std::string prefix = "A";
 
     auto results = trie.searchPrefix(prefix);
 

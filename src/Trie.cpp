@@ -1,5 +1,5 @@
 #include "../include/Trie.h"
-
+#include <algorithm>
 Trie::Trie() {
     root = new TrieNode();
 }
@@ -36,26 +36,31 @@ void Trie::collectWords(
         collectWords(pair.second, results);
     }
 }
-
 std::vector<std::pair<std::string, int>> Trie::searchPrefix(
     const std::string& prefix) {
 
     TrieNode* current = root;
 
-    // Traverse the Trie according to the prefix
     for (char c : prefix) {
 
         if (current->children.find(c) == current->children.end()) {
-            // Prefix not found
             return {};
         }
 
         current = current->children[c];
     }
 
-    // Collect all words under this prefix
     std::vector<std::pair<std::string, int>> results;
+
     collectWords(current, results);
+
+    // Sort by frequency (highest first)
+    std::sort(results.begin(), results.end(),
+        [](const std::pair<std::string, int>& a,
+           const std::pair<std::string, int>& b) {
+
+            return a.second > b.second;
+        });
 
     return results;
 }
